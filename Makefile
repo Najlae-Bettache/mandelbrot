@@ -1,17 +1,14 @@
-CFLAGS=-O3 -g
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -std=c11
+LDLIBS = -lm
+SRC = mandel.c ppm.c
+OBJ = $(SRC:.c=.o)
 
-TARGET=test mandel
-
-all: $(TARGET)
-
-libppm.so: ppm.c
-	$(CC) $(CFLAGS) -fPIC -shared $< -o $@
-
-test: main.c libppm.so
-	$(CC) $(CFLAGS) $(LDFLAGS) -lppm -L. $< -o $@
-
-mandel: mandel.c libppm.so
-	$(CC) $(CFLAGS) $(LDFLAGS) -lppm -L. $< -o $@
+all: mandel
+mandel: $(OBJ)
+	$(CC) -o $@ $^ $(LDLIBS)
 
 clean:
-	rm -fr $(TARGET) *.so
+	rm -f $(OBJ) mandel m.ppm
+.PHONY: all clean
+
